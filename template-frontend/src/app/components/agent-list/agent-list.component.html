@@ -1,0 +1,136 @@
+<!-- Composant liste des agents -->
+<div class="agent-list-container" (click)="closeDropdown()">
+  <div class="header">
+    <h1>Registre des Agents</h1>
+  </div>
+
+  <!-- Contrôles de recherche et nouveau agent -->
+  <div class="controls">
+    <button class="btn-new-agent" (click)="openNewAgentModal()">
+      <i class="icon-plus">+</i>
+      Nouvel Agent
+    </button>
+    
+    <div class="search-container">
+      <input 
+        type="text" 
+        placeholder="Rechercher un agent..." 
+        [(ngModel)]="searchTerm" 
+        (input)="onSearch()"
+        class="search-input">
+      <i class="search-icon">🔍</i>
+    </div>
+  </div>
+
+  <!-- Tableau des agents -->
+  <div class="table-container">
+    <table class="agents-table">
+      <thead>
+        <tr>
+          <th (click)="sort('matricule')" class="sortable">
+            Matricule
+            <span class="sort-indicator" *ngIf="sortField === 'matricule'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th (click)="sort('prenom')" class="sortable">
+            Prénom
+            <span class="sort-indicator" *ngIf="sortField === 'prenom'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th (click)="sort('nom')" class="sortable">
+            Nom
+            <span class="sort-indicator" *ngIf="sortField === 'nom'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th (click)="sort('postnom')" class="sortable">
+            Post-nom
+            <span class="sort-indicator" *ngIf="sortField === 'postnom'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th>Sexe</th>
+          <th>Téléphone</th>
+          <th>NIF</th>
+          <th>Statut</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let agent of getPaginatedAgents(); trackBy: trackByAgentId">
+          <td>{{ agent.matricule }}</td>
+          <td>{{ agent.prenom }}</td>
+          <td>{{ agent.nom }}</td>
+          <td>{{ agent.postnom }}</td>
+          <td>{{ agent.sexe }}</td>
+          <td>{{ agent.telephone }}</td>
+          <td>{{ agent.nif }}</td>
+          <td>
+            <span [class]="getStatusClass(agent.statut)">
+              {{ getStatusText(agent.statut) }}
+            </span>
+          </td>
+          <td class="actions-cell">
+            <div class="dropdown-container">
+              <button 
+                class="dropdown-toggle" 
+                (click)="toggleDropdown(agent.id, $event)">
+                ⋮
+              </button>
+              <div 
+                class="dropdown-menu" 
+                *ngIf="activeDropdown === agent.id"
+                (click)="$event.stopPropagation()">
+                <button class="dropdown-item" (click)="editAgent(agent)">
+                  <i class="icon">✏️</i>
+                  Modifier
+                </button>
+                <button class="dropdown-item delete" (click)="deleteAgent(agent)">
+                  <i class="icon">🗑️</i>
+                  Supprimer
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="getPaginatedAgents().length === 0">
+          <td colspan="9" class="no-data">
+            {{ searchTerm ? 'Aucun agent trouvé pour cette recherche' : 'Aucun agent enregistré' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button 
+      class="page-btn" 
+      (click)="goToPage(currentPage - 1)" 
+      [disabled]="currentPage === 1">
+      Précédent
+    </button>
+    
+    <span class="page-info">
+      Page {{ currentPage }} sur {{ totalPages }} 
+      ({{ filteredAgents.length }} agent{{ filteredAgents.length > 1 ? 's' : '' }})
+    </span>
+    
+    <button 
+      class="page-btn" 
+      (click)="goToPage(currentPage + 1)" 
+      [disabled]="currentPage === totalPages">
+      Suivant
+    </button>
+  </div>
+
+  <!-- Modal pour créer/modifier un agent -->
+  <app-agent-modal
+    [isVisible]="isModalVisible"
+    [agent]="selectedAgent"
+    (close)="closeModal()"
+    (agentSaved)="onAgentSaved($event)">
+  </app-agent-modal>
+</div>

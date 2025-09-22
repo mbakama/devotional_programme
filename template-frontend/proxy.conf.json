@@ -1,0 +1,11 @@
+{
+  "/api/*": {
+    "target": "https://api-dgi-personnel-dev.apps.kubedev.hologram.cd",
+    "secure": true,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/api": "/ms_gestion_personnel"
+    }
+  }
+}

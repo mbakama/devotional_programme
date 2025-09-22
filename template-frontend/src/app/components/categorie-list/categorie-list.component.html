@@ -1,0 +1,135 @@
+<!-- Composant liste des catégories d'entreprise -->
+<div class="categorie-list-container" (click)="closeDropdown()">
+  <div class="header">
+    <h1>Registre des Catégories d'Entreprise</h1>
+    <p class="header-description">Gestion des catégories de risque et échéances de remboursement</p>
+  </div>
+
+  <!-- Contrôles de recherche et nouvelle catégorie -->
+  <div class="controls">
+    <div class="left-controls">
+      <button class="btn-new-categorie" (click)="openNewCategorieModal()">
+        <i class="icon-plus">+</i>
+        Nouvelle Catégorie
+      </button>
+      
+      <!-- Boutons de test pour diagnostiquer les problèmes -->
+      <button class="btn-token" (click)="setToken()" title="Configurer le token Bearer">
+        🔑 Token
+      </button>
+      <button class="btn-test" (click)="testApiConnection()" title="Tester la connexion API">
+        🧪 Test API
+      </button>
+      <button class="btn-reload" (click)="forceReload()" title="Recharger les données">
+        🔄 Recharger
+      </button>
+    </div>
+    
+    <div class="search-container">
+      <input 
+        type="text" 
+        placeholder="Rechercher une catégorie..." 
+        [(ngModel)]="searchTerm" 
+        (input)="onSearch()"
+        class="search-input">
+      <i class="search-icon">🔍</i>
+    </div>
+  </div>
+
+  <!-- Tableau des catégories -->
+  <div class="table-container">
+    <table class="categories-table">
+      <thead>
+        <tr>
+          <th (click)="sort('categorie')" class="sortable">
+            Catégorie
+            <span class="sort-indicator" *ngIf="sortField === 'categorie'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th (click)="sort('description_categorie')" class="sortable">
+            Description
+            <span class="sort-indicator" *ngIf="sortField === 'description_categorie'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th (click)="sort('echeance_remboursement')" class="sortable">
+            Échéance de remboursement
+            <span class="sort-indicator" *ngIf="sortField === 'echeance_remboursement'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let categorie of getPaginatedCategories(); trackBy: trackByCategorieId">
+          <td>
+            <span class="categorie-badge">{{ categorie.categorie }}</span>
+          </td>
+          <td class="description-cell">{{ categorie.description_categorie }}</td>
+          <td>
+            <span class="echeance-badge">{{ getEcheanceText(categorie.echeance_remboursement) }}</span>
+          </td>
+          <td class="actions-cell">
+            <div class="dropdown-container">
+              <button 
+                class="dropdown-toggle" 
+                (click)="toggleDropdown(categorie.id, $event)">
+                ⋮
+              </button>
+              <div 
+                class="dropdown-menu" 
+                *ngIf="activeDropdown === categorie.id"
+                (click)="$event.stopPropagation()">
+                <button class="dropdown-item" (click)="editCategorie(categorie)">
+                  <i class="icon">✏️</i>
+                  Modifier
+                </button>
+                <button class="dropdown-item delete" (click)="deleteCategorie(categorie)">
+                  <i class="icon">🗑️</i>
+                  Supprimer
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr *ngIf="getPaginatedCategories().length === 0">
+          <td colspan="4" class="no-data">
+            {{ searchTerm ? 'Aucune catégorie trouvée pour cette recherche' : 'Aucune catégorie enregistrée' }}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination" *ngIf="totalPages > 1">
+    <button 
+      class="page-btn" 
+      (click)="goToPage(currentPage - 1)" 
+      [disabled]="currentPage === 1">
+      Précédent
+    </button>
+    
+    <span class="page-info">
+      Page {{ currentPage }} sur {{ totalPages }} 
+      ({{ filteredCategories.length }} catégorie{{ filteredCategories.length > 1 ? 's' : '' }})
+    </span>
+    
+    <button 
+      class="page-btn" 
+      (click)="goToPage(currentPage + 1)" 
+      [disabled]="currentPage === totalPages">
+      Suivant
+    </button>
+  </div>
+
+  <!-- Modal pour créer/modifier une catégorie -->
+  <app-categorie-modal
+    [isVisible]="isModalVisible"
+    [categorie]="selectedCategorie"
+    (close)="closeModal()"
+    (categorieSaved)="onCategorieSaved($event)">
+  </app-categorie-modal>
+</div>

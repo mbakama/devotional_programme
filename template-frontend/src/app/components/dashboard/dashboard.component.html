@@ -1,0 +1,99 @@
+<!-- Dashboard avec statistiques et graphiques -->
+<div class="dashboard">
+  <div class="dashboard-header">
+    <h1>Dashboard</h1>
+    <p>Vue d'ensemble de la gestion des utilisateurs</p>
+  </div>
+
+  <!-- Cartes de statistiques -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">👥</div>
+      <div class="stat-content">
+        <h3>{{ stats.totalUsers }}</h3>
+        <p>Total Utilisateurs</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">🆕</div>
+      <div class="stat-content">
+        <h3>{{ stats.newUsersThisMonth }}</h3>
+        <p>Nouveaux ce mois</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">📈</div>
+      <div class="stat-content">
+        <h3>{{ stats.averageAge }}</h3>
+        <p>Âge moyen</p>
+      </div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-content">
+        <h3>{{ stats.activeUsers }}</h3>
+        <p>Utilisateurs actifs</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-content">
+    <!-- Distribution des âges -->
+    <div class="chart-card">
+      <h3>Distribution des âges</h3>
+      <div class="age-chart">
+        <div *ngFor="let item of ageDistribution" class="age-bar">
+          <div class="age-label">{{ item.range }}</div>
+          <div class="progress-bar">
+            <div 
+              class="progress-fill" 
+              [style.width.%]="getPercentage(item.count)">
+            </div>
+          </div>
+          <div class="age-count">{{ item.count }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Activités récentes -->
+    <div class="activity-card">
+      <h3>Activités récentes</h3>
+      <div class="activity-list">
+        <div *ngFor="let activity of recentActivities" class="activity-item">
+          <div class="activity-icon">{{ activity.icon }}</div>
+          <div class="activity-content">
+            <div class="activity-action">{{ activity.action }}</div>
+            <div class="activity-user">{{ activity.user }}</div>
+          </div>
+          <div class="activity-time">{{ activity.time }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Actions rapides -->
+  <div class="quick-actions">
+    <h3>Actions rapides</h3>
+    <div class="action-buttons">
+      <button class="action-btn primary" (click)="onQuickAction('users-new')">
+        <span class="btn-icon">➕</span>
+        Ajouter utilisateur
+      </button>
+      <button class="action-btn secondary" (click)="onQuickAction('users-list')">
+        <span class="btn-icon">📋</span>
+        Voir la liste
+      </button>
+      <button class="action-btn tertiary" (click)="onQuickAction('reports')">
+        <span class="btn-icon">📊</span>
+        Générer rapport
+      </button>
+      <button class="action-btn quaternary" (click)="onQuickAction('settings')">
+        <span class="btn-icon">⚙️</span>
+        Paramètres
+      </button>
+    </div>
+  </div>
+</div>

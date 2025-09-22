@@ -1,0 +1,158 @@
+<!-- Modal pour créer/modifier un agent -->
+<div class="modal-overlay" *ngIf="isVisible" (click)="onOverlayClick($event)">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h2>{{ agent ? 'Modifier l\'agent' : 'Nouvel Agent' }}</h2>
+      <button class="close-btn" (click)="closeModal()">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <!-- Message d'erreur -->
+      <div class="error-message" *ngIf="errorMessage">
+        {{ errorMessage }}
+      </div>
+
+      <form class="agent-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="matricule">Matricule *</label>
+            <input 
+              type="text" 
+              id="matricule" 
+              [(ngModel)]="newAgent.matricule" 
+              name="matricule"
+              placeholder="Ex: 676GHS-UZJJ8"
+              required>
+          </div>
+          <div class="form-group">
+            <label for="sexe">Sexe *</label>
+            <select id="sexe" [(ngModel)]="newAgent.sexe" name="sexe" required>
+              <option value="Masculin">Masculin</option>
+              <option value="Feminin">Féminin</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="prenom">Prénom *</label>
+            <input 
+              type="text" 
+              id="prenom" 
+              [(ngModel)]="newAgent.prenom" 
+              name="prenom"
+              placeholder="Prénom"
+              required>
+          </div>
+          <div class="form-group">
+            <label for="nom">Nom *</label>
+            <input 
+              type="text" 
+              id="nom" 
+              [(ngModel)]="newAgent.nom" 
+              name="nom"
+              placeholder="Nom de famille"
+              required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="postnom">Post-nom *</label>
+            <input 
+              type="text" 
+              id="postnom" 
+              [(ngModel)]="newAgent.postnom" 
+              name="postnom"
+              placeholder="Post-nom"
+              required>
+          </div>
+          <div class="form-group">
+            <label for="nif">NIF *</label>
+            <input 
+              type="text" 
+              id="nif" 
+              [(ngModel)]="newAgent.nif" 
+              name="nif"
+              placeholder="Ex: JBK677887"
+              required>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="telephone">Téléphone *</label>
+            <input 
+              type="tel" 
+              id="telephone" 
+              [(ngModel)]="newAgent.telephone" 
+              name="telephone"
+              placeholder="Ex: +243824054466"
+              required>
+          </div>
+          <div class="form-group">
+            <label for="avatar">Avatar (URL)</label>
+            <input 
+              type="text" 
+              id="avatar" 
+              [(ngModel)]="newAgent.avatar" 
+              name="avatar"
+              placeholder="URL de l'image">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fk_Bureau">Bureau</label>
+            <input 
+              type="number" 
+              id="fk_Bureau" 
+              [(ngModel)]="newAgent.fk_Bureau" 
+              name="fk_Bureau"
+              placeholder="ID Bureau">
+          </div>
+          <div class="form-group">
+            <label for="fk_Grade">Grade</label>
+            <input 
+              type="number" 
+              id="fk_Grade" 
+              [(ngModel)]="newAgent.fk_Grade" 
+              name="fk_Grade"
+              placeholder="ID Grade">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fk_Fonction">Fonction</label>
+            <input 
+              type="number" 
+              id="fk_Fonction" 
+              [(ngModel)]="newAgent.fk_Fonction" 
+              name="fk_Fonction"
+              placeholder="ID Fonction">
+          </div>
+          <div class="form-group">
+            <label for="statut">Statut</label>
+            <select id="statut" [(ngModel)]="newAgent.statut" name="statut">
+              <option value="1">Actif</option>
+              <option value="0">Inactif</option>
+            </select>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="modal-footer">
+      <button type="button" class="btn-cancel" (click)="closeModal()">Annuler</button>
+      <button 
+        type="button" 
+        class="btn-save" 
+        (click)="saveAgent()" 
+        [disabled]="isLoading || !isFormValid()">
+        <span *ngIf="isLoading">Sauvegarde...</span>
+        <span *ngIf="!isLoading">{{ agent ? 'Modifier' : 'Créer' }}</span>
+      </button>
+    </div>
+  </div>
+</div>

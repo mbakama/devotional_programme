@@ -1,0 +1,43 @@
+<!-- Barre latérale de navigation -->
+<div class="sidebar">
+  <div class="sidebar-header">
+    <h2>🏢 Admin Panel</h2>
+  </div>
+  
+  <nav class="sidebar-nav">
+    <ul class="nav-list">
+      <!-- Boucle sur les éléments du menu -->
+      <li *ngFor="let item of menuItems" class="nav-item">
+        
+        <!-- Menu principal -->
+        <div 
+          class="nav-link" 
+          [class.active]="isActive(item.route)"
+          [class.has-submenu]="item.subItems"
+          (click)="item.subItems ? toggleMenu(item) : navigateTo(item.route)">
+          
+          <span class="nav-icon">{{ item.icon }}</span>
+          <span class="nav-text">{{ item.title }}</span>
+          
+          <!-- Flèche pour les sous-menus -->
+          <span *ngIf="item.subItems" class="nav-arrow" [class.expanded]="item.expanded">
+            ▼
+          </span>
+        </div>
+
+        <!-- Sous-menu -->
+        <ul *ngIf="item.subItems && item.expanded" class="submenu">
+          <li *ngFor="let subItem of item.subItems" class="submenu-item">
+            <div 
+              class="submenu-link" 
+              [class.active]="isActive(subItem.route)"
+              (click)="navigateTo(subItem.route)">
+              <span class="submenu-icon">{{ subItem.icon }}</span>
+              <span class="submenu-text">{{ subItem.title }}</span>
+            </div>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </nav>
+</div>

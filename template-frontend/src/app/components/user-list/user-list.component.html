@@ -1,0 +1,144 @@
+<!-- Liste des utilisateurs avec recherche et pagination -->
+<div class="user-list">
+  <div class="list-header">
+    <div class="header-content">
+      <h1>Registre des Utilisateurs</h1>
+    </div>
+  </div>
+
+  <!-- Bouton et recherche sur la même ligne -->
+  <div class="table-header">
+    <button class="btn btn-primary" (click)="openCreateModal()">
+      <span class="btn-icon">➕</span>
+      Nouvel Utilisateur
+    </button>
+    
+    <div class="search-controls">
+      <div class="search-input">
+        <input 
+          type="text" 
+          placeholder="Rechercher par nom ou email..."
+          [(ngModel)]="searchTerm"
+          (input)="onSearch()">
+        <span class="search-icon">🔍</span>
+      </div>
+      
+      <div class="filters">
+        <select [(ngModel)]="itemsPerPage" (change)="applyFilters()">
+          <option value="5">5 par page</option>
+          <option value="10">10 par page</option>
+          <option value="25">25 par page</option>
+          <option value="50">50 par page</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tableau des utilisateurs -->
+  <div class="table-container">
+    <table class="users-table">
+      <thead>
+        <tr>
+          <th (click)="sortBy('id')" class="sortable">
+            ID
+            <span class="sort-icon" *ngIf="sortField === 'id'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th (click)="sortBy('nom')" class="sortable">
+            Nom
+            <span class="sort-icon" *ngIf="sortField === 'nom'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th (click)="sortBy('email')" class="sortable">
+            Email
+            <span class="sort-icon" *ngIf="sortField === 'email'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th (click)="sortBy('age')" class="sortable">
+            Âge
+            <span class="sort-icon" *ngIf="sortField === 'age'">
+              {{ sortDirection === 'asc' ? '↑' : '↓' }}
+            </span>
+          </th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let user of getPaginatedUsers(); trackBy: trackByUserId" class="user-row">
+          <td class="user-id">#{{ user.id }}</td>
+          <td class="user-name">
+            <div class="user-avatar">{{ user.nom.charAt(0).toUpperCase() }}</div>
+            <span>{{ user.nom }}</span>
+          </td>
+          <td class="user-email">{{ user.email }}</td>
+          <td class="user-age">{{ user.age }} ans</td>
+          <td class="user-actions">
+            <div class="dropdown" [class.open]="user.id === openDropdownId">
+              <button class="dropdown-toggle" (click)="toggleDropdown(user.id)">
+                ⋯
+              </button>
+              <div class="dropdown-menu" *ngIf="user.id === openDropdownId">
+                <button class="dropdown-item edit-item" (click)="openEditModal(user); closeDropdown()">
+                  <span class="item-icon">✏️</span>
+                  <span class="item-text">Modifier</span>
+                </button>
+                <button class="dropdown-item delete-item" (click)="deleteUser(user); closeDropdown()">
+                  <span class="item-icon">🗑️</span>
+                  <span class="item-text">Supprimer</span>
+                </button>
+              </div>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- Message si aucun utilisateur -->
+    <div *ngIf="filteredUsers.length === 0" class="no-users">
+      <div class="no-users-icon">👤</div>
+      <h3>Aucun utilisateur trouvé</h3>
+      <p>{{ searchTerm ? 'Essayez de modifier votre recherche' : 'Commencez par créer votre premier utilisateur' }}</p>
+    </div>
+  </div>
+
+  <!-- Pagination -->
+  <div class="pagination-section" *ngIf="totalPages > 1">
+    <div class="pagination">
+      <button 
+        class="page-btn" 
+        [disabled]="currentPage === 1"
+        (click)="changePage(currentPage - 1)">
+        ← Précédent
+      </button>
+      
+      <div class="page-numbers">
+        <button 
+          *ngFor="let page of getPageNumbers()"
+          class="page-btn"
+          [class.active]="page === currentPage"
+          (click)="changePage(page)">
+          {{ page }}
+        </button>
+      </div>
+      
+      <button 
+        class="page-btn" 
+        [disabled]="currentPage === totalPages"
+        (click)="changePage(currentPage + 1)">
+        Suivant →
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal pour créer/modifier un utilisateur -->
+<app-user-modal
+  [isOpen]="isModalOpen"
+  [mode]="modalMode"
+  [user]="selectedUser"
+  (closeModal)="closeModal()"
+  (saveUser)="saveUser($event)">
+</app-user-modal>

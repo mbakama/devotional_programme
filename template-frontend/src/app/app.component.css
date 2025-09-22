@@ -1,0 +1,46 @@
+/* Styles pour l'application principale */
+.app-container {
+  display: flex;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.main-content {
+  flex: 1;
+  margin-left: 280px; /* Largeur de la sidebar */
+  overflow-y: auto;
+  background: #f1f5f9;
+}
+
+/* Styles pour les sections "Coming Soon" */
+.coming-soon {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  text-align: center;
+  color: #666;
+}
+
+.coming-soon h1 {
+  font-size: 3rem;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.coming-soon p {
+  font-size: 1.2rem;
+  opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .main-content {
+    margin-left: 0;
+  }
+  
+  .app-container {
+    flex-direction: column;
+  }
+}

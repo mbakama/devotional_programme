@@ -1,0 +1,42 @@
+<!-- Application principale avec sidebar et contenu dynamique -->
+<div class="app-container">
+    <!-- Barre latérale -->
+    <app-sidebar (navigate)="navigateTo($event)"></app-sidebar>
+
+    <!-- Contenu principal -->
+    <div class="main-content">
+        <!-- Dashboard -->
+        <app-dashboard *ngIf="currentView === 'dashboard'" (navigate)="navigateTo($event)"></app-dashboard>
+
+        <!-- Liste des utilisateurs -->
+        <app-user-list #userListRef *ngIf="currentView === 'users-list'"></app-user-list>
+
+        <!-- Liste des agents -->
+        <app-agent-list #agentListRef *ngIf="currentView === 'agents-list'"></app-agent-list>
+
+        <!-- Liste des catégories -->
+        <app-categorie-list #categorieListRef *ngIf="currentView === 'categories-list'"></app-categorie-list>
+
+        <!-- Autres vues (à implémenter) -->
+        <div *ngIf="currentView === 'reports'" class="coming-soon">
+            <h1>📈 Rapports</h1>
+            <p>Cette section sera bientôt disponible...</p>
+        </div>
+
+        <div *ngIf="currentView === 'settings'" class="coming-soon">
+            <h1>⚙️ Paramètres</h1>
+            <p>Cette section sera bientôt disponible...</p>
+        </div>
+
+        <div *ngIf="currentView === 'profile'" class="coming-soon">
+            <h1>👤 Profil</h1>
+            <p>Cette section sera bientôt disponible...</p>
+        </div>
+
+        <div *ngIf="currentView === 'groupe'" class="coming-soon">
+            <h1>👤 Groupe Utilisateur</h1>
+            <p>Cette section sera bientôt disponible...</p>
+        </div>
+
+    </div>
+</div>
